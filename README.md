@@ -47,3 +47,10 @@ my-portfolio/
 ├── script.js       # View switching, filtering, and interactive UI logic
 ├── profile.jpg     # Profile photograph
 └── README.md       # Project documentation
+
+📬 Connect With Me
+GitHub: @navidanihara-sketch
+
+LinkedIn: Navida Nihara
+
+Facebook: Navida Nihara
