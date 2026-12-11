@@ -161,8 +161,8 @@
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <!-- Left Column: Intro -->
-          <div class="lg:col-span-7 space-y-5 order-2 lg:order-1">
-            <div data-reveal class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs sm:text-sm font-medium">
+          <div class="lg:col-span-7 min-w-0 space-y-5">
+            <div data-reveal class="inline-flex max-w-full items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs sm:text-sm font-medium">
               <span class="relative flex h-2.5 w-2.5" aria-hidden="true">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
@@ -174,7 +174,7 @@
               <p class="font-mono text-sm sm:text-base text-sky-400 tracking-wide">
                 Hi, I'm Navida Nihara
               </p>
-              <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight text-white leading-[1.12]">
+              <h1 class="hero-title font-extrabold tracking-tight text-white">
                 Engineering resilient
                 <span class="text-gradient">backends</span>
                 &amp; connected hardware.
@@ -280,9 +280,9 @@
           </div>
 
           <!-- Right Column: Profile Portrait + Compact Interactive Code Card -->
-          <div data-reveal data-reveal-delay="160" class="lg:col-span-5 order-1 lg:order-2 flex flex-col items-center gap-5">
+          <div data-reveal data-reveal-delay="160" class="lg:col-span-5 min-w-0 w-full flex flex-col items-center gap-5">
             <!-- Profile Photo Frame -->
-            <div class="relative group">
+            <div class="relative group mx-auto flex justify-center">
               <!-- Ambient Glow Ring -->
               <div
                 class="absolute -inset-1 rounded-3xl bg-gradient-to-br from-sky-400/50 via-indigo-500/40 to-emerald-400/40 blur-md opacity-70 group-hover:opacity-100 transition-opacity duration-500"
@@ -305,8 +305,8 @@
             </div>
 
             <!-- Compact Interactive Code Window -->
-            <div class="w-full rounded-2xl bg-surface/90 border border-slate-800/90 shadow-2xl overflow-hidden backdrop-blur-md mt-2">
-              <div class="flex items-center justify-between px-4 py-2.5 bg-elevated/90 border-b border-slate-800/80">
+            <div class="w-full max-w-full rounded-2xl bg-surface/90 border border-slate-800/90 shadow-2xl overflow-hidden backdrop-blur-md mt-2">
+              <div class="flex items-center justify-between gap-2 px-3 sm:px-4 py-2.5 bg-elevated/90 border-b border-slate-800/80">
                 <div class="flex items-center gap-1.5" aria-hidden="true">
                   <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
@@ -344,8 +344,8 @@
                 </div>
               </div>
 
-              <div class="p-4 font-mono text-[11px] sm:text-xs leading-relaxed overflow-x-auto">
-                <pre id="code-preview-java" class="code-panel text-slate-300"><code><span class="text-indigo-400">@RestController</span>
+              <div class="p-3.5 sm:p-4 font-mono text-[11px] sm:text-xs leading-relaxed w-full max-w-full">
+                <pre id="code-preview-java" class="code-panel overflow-x-auto max-w-full text-slate-300"><code><span class="text-indigo-400">@RestController</span>
 <span class="text-indigo-400">@RequestMapping</span>(<span class="text-emerald-300">"/api/v1/properties"</span>)
 <span class="text-sky-400">public class</span> <span class="text-amber-300">PropertyController</span> {
   <span class="text-indigo-400">@PostMapping</span>
@@ -354,7 +354,7 @@
   }
 }</code></pre>
 
-                <pre id="code-preview-sql" class="code-panel hidden text-slate-300"><code><span class="text-sky-400">CREATE TABLE</span> <span class="text-amber-300">property_listings</span> (
+                <pre id="code-preview-sql" class="code-panel hidden overflow-x-auto max-w-full text-slate-300"><code><span class="text-sky-400">CREATE TABLE</span> <span class="text-amber-300">property_listings</span> (
   id         <span class="text-indigo-300">BIGSERIAL PRIMARY KEY</span>,
   title      <span class="text-indigo-300">VARCHAR(150) NOT NULL</span>,
   location   <span class="text-indigo-300">VARCHAR(120) NOT NULL</span>,
@@ -362,7 +362,7 @@
   status     <span class="text-indigo-300">VARCHAR(24) DEFAULT 'AVAILABLE'</span>
 );</code></pre>
 
-                <pre id="code-preview-arduino" class="code-panel hidden text-slate-300"><code><span class="text-indigo-400">#include</span> <span class="text-emerald-300">&lt;Servo.h&gt;</span>
+                <pre id="code-preview-arduino" class="code-panel hidden overflow-x-auto max-w-full text-slate-300"><code><span class="text-indigo-400">#include</span> <span class="text-emerald-300">&lt;Servo.h&gt;</span>
 <span class="text-sky-400">void</span> <span class="text-sky-300">trackSector</span>(<span class="text-sky-400">int</span> angle) {
   panServo.<span class="text-sky-300">write</span>(angle);
   <span class="text-sky-400">long</span> distCm = <span class="text-sky-300">readUltrasonicCm</span>();
