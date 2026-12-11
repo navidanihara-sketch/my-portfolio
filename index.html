@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Navida Nihara — IT Undergraduate &amp; Developer</title>
+  <meta
+    name="description"
+    content="Portfolio of Navida Nihara, 2nd Year BSc (Hons) in IT Undergraduate at SLIIT, showcasing Java, Spring Boot, PostgreSQL, Arduino, and HTML/CSS projects."
+  />
+
+  <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            obsidian: '#060911',
+            surface: '#0c1220',
+            elevated: '#11192b',
+            accent: {
+              cyan: '#38bdf8',
+              indigo: '#818cf8',
+              emerald: '#34d399',
+            },
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.45' },
+              '50%': { opacity: '0.85' },
+            },
+          },
+          animation: {
+            'float-slow': 'floatSlow 6s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-obsidian text-slate-200 font-sans antialiased selection:bg-sky-400/20 selection:text-sky-200 overflow-x-hidden min-h-dvh flex flex-col">
+  <!-- Ambient Background Grid & Orbs -->
+  <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
+    <div class="bg-dot-grid absolute inset-0 opacity-40"></div>
+    <div class="absolute -top-40 -left-32 w-[34rem] h-[34rem] rounded-full bg-sky-500/10 blur-[120px] animate-pulse-glow"></div>
+    <div class="absolute top-1/3 -right-32 w-[30rem] h-[30rem] rounded-full bg-indigo-500/10 blur-[120px] animate-pulse-glow" style="animation-delay: 2s;"></div>
+    <div class="absolute bottom-0 left-1/3 w-[28rem] h-[28rem] rounded-full bg-emerald-500/5 blur-[130px]"></div>
+  </div>
+
+  <!-- Sticky Glassmorphic Navigation -->
+  <header
+    id="navbar"
+    class="sticky top-0 inset-x-0 z-50 transition-all duration-300 bg-obsidian/80 backdrop-blur-xl border-b border-slate-800/70"
+  >
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between" aria-label="Primary Navigation">
+      <!-- Brand -->
+      <a href="#home" data-route-link="home" class="group flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-lg px-1 py-1">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400/20 to-indigo-500/20 border border-sky-400/30 flex items-center justify-center font-mono text-sm font-semibold text-sky-300 group-hover:border-sky-400/60 group-hover:shadow-[0_0_20px_rgba(56,189,248,0.25)] transition-all">
+          &lt;/&gt;
+        </span>
+        <span class="font-bold tracking-tight text-slate-100 text-lg">
+          Navida<span class="text-sky-400">.dev</span>
+        </span>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-1 rounded-full bg-surface/75 border border-slate-800/80 px-2 py-1 backdrop-blur-md">
+        <a href="#home" data-nav-link="home" class="nav-link active px-3.5 py-1.5 rounded-full text-sm font-medium text-slate-400 hover:text-slate-100 transition-colors">Home</a>
+        <a href="#about" data-nav-link="about" class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-slate-400 hover:text-slate-100 transition-colors">About</a>
+        <a href="#skills" data-nav-link="skills" class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-slate-400 hover:text-slate-100 transition-colors">Skills</a>
+        <a href="#projects" data-nav-link="projects" class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-slate-400 hover:text-slate-100 transition-colors">Projects</a>
+        <a href="#contact" data-nav-link="contact" class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium text-slate-400 hover:text-slate-100 transition-colors">Contact</a>
+      </div>
+
+      <!-- Desktop CTA & Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <a
+          href="https://github.com/navidanihara-sketch"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center justify-center p-2 rounded-xl bg-surface/80 border border-slate-800 text-slate-300 hover:text-sky-300 hover:border-sky-400/50 transition-all"
+          aria-label="GitHub Profile"
+          title="GitHub — navidanihara-sketch"
+        >
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+          </svg>
+        </a>
+
+        <a
+          href="#contact"
+          data-route-link="contact"
+          class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-sky-400/10 text-sky-300 border border-sky-400/30 hover:bg-sky-400/20 hover:border-sky-400/60 transition-all shadow-[0_0_20px_rgba(56,189,248,0.08)]"
+        >
+          <span>Let's Talk</span>
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl bg-surface/80 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          aria-label="Toggle navigation menu"
+        >
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div
+      id="mobile-menu"
+      class="md:hidden hidden border-t border-slate-800/80 bg-obsidian/95 backdrop-blur-xl"
+    >
+      <div class="px-4 py-4 space-y-1.5">
+        <a href="#home" data-nav-link="home" class="mobile-nav-link active block px-4 py-2.5 rounded-xl text-base font-medium text-slate-300 hover:text-white hover:bg-surface">Home</a>
+        <a href="#about" data-nav-link="about" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-300 hover:text-white hover:bg-surface">About Me</a>
+        <a href="#skills" data-nav-link="skills" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-300 hover:text-white hover:bg-surface">Skills</a>
+        <a href="#projects" data-nav-link="projects" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-300 hover:text-white hover:bg-surface">Projects</a>
+        <a href="#contact" data-nav-link="contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-300 hover:text-white hover:bg-surface">Contact</a>
+        <a href="https://github.com/navidanihara-sketch" target="_blank" rel="noopener noreferrer" class="block px-4 py-2.5 rounded-xl text-base font-medium text-sky-300 hover:text-white hover:bg-surface">GitHub &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tabbed Page Views Container -->
+  <main class="flex-1 flex flex-col justify-center">
+    <!-- PAGE 1: HOME / HERO -->
+    <section id="home" data-page="home" class="page-view active w-full py-8 sm:py-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Left Column: Intro -->
+          <div class="lg:col-span-7 space-y-5 order-2 lg:order-1">
+            <div data-reveal class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs sm:text-sm font-medium">
+              <span class="relative flex h-2.5 w-2.5" aria-hidden="true">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+              </span>
+              <span>2nd Year BSc (Hons) in IT Undergraduate &bull; SLIIT</span>
+            </div>
+
+            <div data-reveal data-reveal-delay="80" class="space-y-3">
+              <p class="font-mono text-sm sm:text-base text-sky-400 tracking-wide">
+                Hi, I'm Navida Nihara
+              </p>
+              <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight text-white leading-[1.12]">
+                Engineering resilient
+                <span class="text-gradient">backends</span>
+                &amp; connected hardware.
+              </h1>
+            </div>
+
+            <p data-reveal data-reveal-delay="140" class="text-base sm:text-lg text-slate-400 max-w-2xl leading-relaxed">
+              IT undergraduate building full-stack CRUD web applications with
+              <span class="text-slate-200 font-medium">Java</span>,
+              <span class="text-slate-200 font-medium">Spring Boot</span> &amp;
+              <span class="text-slate-200 font-medium">PostgreSQL</span>, embedded systems with
+              <span class="text-slate-200 font-medium">Arduino</span>, and crisp responsive interfaces with
+              <span class="text-slate-200 font-medium">HTML/CSS</span>.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div data-reveal data-reveal-delay="200" class="flex flex-wrap items-center gap-3.5 pt-1">
+              <a
+                href="#projects"
+                data-route-link="projects"
+                class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold text-sm sm:text-base shadow-[0_10px_30px_rgba(56,189,248,0.25)] hover:shadow-[0_14px_36px_rgba(56,189,248,0.38)] hover:-translate-y-0.5 transition-all"
+              >
+                <span>Explore Projects</span>
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+
+              <a
+                href="#about"
+                data-route-link="about"
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-surface/90 border border-slate-700/80 text-slate-200 font-semibold text-sm sm:text-base hover:border-sky-400/50 hover:text-white hover:-translate-y-0.5 transition-all"
+              >
+                <span>About Me</span>
+              </a>
+
+              <a
+                href="#contact"
+                data-route-link="contact"
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-surface/60 border border-slate-800 text-slate-300 font-medium text-sm sm:text-base hover:border-slate-700 hover:text-white transition-all"
+              >
+                <span>Contact</span>
+              </a>
+            </div>
+
+            <!-- Quick Social & Stack Strip -->
+            <div data-reveal data-reveal-delay="260" class="pt-2 flex flex-wrap items-center gap-3 text-sm text-slate-400">
+              <div class="flex items-center gap-2.5" aria-label="Social Media Links">
+                <a
+                  href="https://github.com/navidanihara-sketch"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-glow-btn w-9 h-9 rounded-xl flex items-center justify-center"
+                  aria-label="GitHub Profile"
+                  title="GitHub"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+                  </svg>
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/navida-nihara-kodithuwakku-3a77a5230?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-glow-btn w-9 h-9 rounded-xl flex items-center justify-center"
+                  aria-label="LinkedIn Profile"
+                  title="LinkedIn"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                  </svg>
+                </a>
+                <a
+                  href="https://www.instagram.com/navida_nihara?cnvx=cm8yMHBnNmlkOXp0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-glow-btn w-9 h-9 rounded-xl flex items-center justify-center"
+                  aria-label="Instagram Profile"
+                  title="Instagram"
+                >
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                  </svg>
+                </a>
+                <a
+                  href="https://www.facebook.com/share/1MoUQHpqGo/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-glow-btn w-9 h-9 rounded-xl flex items-center justify-center"
+                  aria-label="Facebook Profile"
+                  title="Facebook"
+                >
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.7V4.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.5v3h2.6v8h3.4z" />
+                  </svg>
+                </a>
+              </div>
+              <span class="hidden sm:inline text-slate-700">|</span>
+              <span class="font-mono text-xs text-slate-500">Java &bull; Spring Boot &bull; PostgreSQL &bull; Arduino &bull; HTML/CSS</span>
+            </div>
+          </div>
+
+          <!-- Right Column: Profile Portrait + Compact Interactive Code Card -->
+          <div data-reveal data-reveal-delay="160" class="lg:col-span-5 order-1 lg:order-2 flex flex-col items-center gap-5">
+            <!-- Profile Photo Frame -->
+            <div class="relative group">
+              <!-- Ambient Glow Ring -->
+              <div
+                class="absolute -inset-1 rounded-3xl bg-gradient-to-br from-sky-400/50 via-indigo-500/40 to-emerald-400/40 blur-md opacity-70 group-hover:opacity-100 transition-opacity duration-500"
+                aria-hidden="true"
+              ></div>
+              <div class="relative p-1 rounded-3xl bg-gradient-to-br from-sky-400/60 via-indigo-500/40 to-emerald-400/50 shadow-[0_0_40px_rgba(56,189,248,0.18)]">
+                <div class="w-44 h-44 sm:w-52 sm:h-52 lg:w-56 lg:h-56 rounded-[1.35rem] overflow-hidden bg-surface">
+                  <img
+                    src="profile.jpg"
+                    alt="Navida Nihara — IT Undergraduate & Developer"
+                    class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+              </div>
+              <!-- Floating Badge -->
+              <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap px-3.5 py-1 rounded-full bg-elevated/95 border border-sky-400/35 shadow-lg backdrop-blur-md flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                <span class="font-mono text-[11px] font-medium text-slate-200">SLIIT &bull; BSc (Hons) IT</span>
+              </div>
+            </div>
+
+            <!-- Compact Interactive Code Window -->
+            <div class="w-full rounded-2xl bg-surface/90 border border-slate-800/90 shadow-2xl overflow-hidden backdrop-blur-md mt-2">
+              <div class="flex items-center justify-between px-4 py-2.5 bg-elevated/90 border-b border-slate-800/80">
+                <div class="flex items-center gap-1.5" aria-hidden="true">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                </div>
+
+                <div class="flex items-center gap-1" role="tablist" aria-label="Technology code preview">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                    data-code-tab="java"
+                    class="code-tab active px-2 py-0.5 rounded-md font-mono text-[11px] transition-colors"
+                  >
+                    Api.java
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    data-code-tab="sql"
+                    class="code-tab px-2 py-0.5 rounded-md font-mono text-[11px] transition-colors"
+                  >
+                    Schema.sql
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    data-code-tab="arduino"
+                    class="code-tab px-2 py-0.5 rounded-md font-mono text-[11px] transition-colors"
+                  >
+                    Node.ino
+                  </button>
+                </div>
+              </div>
+
+              <div class="p-4 font-mono text-[11px] sm:text-xs leading-relaxed overflow-x-auto">
+                <pre id="code-preview-java" class="code-panel text-slate-300"><code><span class="text-indigo-400">@RestController</span>
+<span class="text-indigo-400">@RequestMapping</span>(<span class="text-emerald-300">"/api/v1/properties"</span>)
+<span class="text-sky-400">public class</span> <span class="text-amber-300">PropertyController</span> {
+  <span class="text-indigo-400">@PostMapping</span>
+  <span class="text-sky-400">public</span> ResponseEntity&lt;PropertyDto&gt; <span class="text-sky-300">create</span>(<span class="text-indigo-400">@Valid @RequestBody</span> PropertyReq req) {
+    <span class="text-sky-400">return</span> ResponseEntity.<span class="text-sky-300">status</span>(<span class="text-amber-300">201</span>).<span class="text-sky-300">body</span>(service.<span class="text-sky-300">save</span>(req));
+  }
+}</code></pre>
+
+                <pre id="code-preview-sql" class="code-panel hidden text-slate-300"><code><span class="text-sky-400">CREATE TABLE</span> <span class="text-amber-300">property_listings</span> (
+  id         <span class="text-indigo-300">BIGSERIAL PRIMARY KEY</span>,
+  title      <span class="text-indigo-300">VARCHAR(150) NOT NULL</span>,
+  location   <span class="text-indigo-300">VARCHAR(120) NOT NULL</span>,
+  price      <span class="text-indigo-300">NUMERIC(12,2) NOT NULL</span>,
+  status     <span class="text-indigo-300">VARCHAR(24) DEFAULT 'AVAILABLE'</span>
+);</code></pre>
+
+                <pre id="code-preview-arduino" class="code-panel hidden text-slate-300"><code><span class="text-indigo-400">#include</span> <span class="text-emerald-300">&lt;Servo.h&gt;</span>
+<span class="text-sky-400">void</span> <span class="text-sky-300">trackSector</span>(<span class="text-sky-400">int</span> angle) {
+  panServo.<span class="text-sky-300">write</span>(angle);
+  <span class="text-sky-400">long</span> distCm = <span class="text-sky-300">readUltrasonicCm</span>();
+  <span class="text-sky-400">if</span> (distCm &gt; <span class="text-amber-300">0</span> &amp;&amp; distCm &lt;= <span class="text-amber-300">40</span>) <span class="text-sky-300">lockTarget</span>(angle, distCm);
+}</code></pre>
+
+                <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
+                  <span id="code-status-label">Spring Boot 3 &bull; Property Listings API</span>
+                  <span class="text-emerald-400/90 flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    Verified Build
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: ABOUT ME -->
+    <section id="about" data-page="about" class="page-view hidden w-full py-8 sm:py-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div data-reveal class="max-w-2xl mb-8 sm:mb-10">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-sky-400">01 / About Me</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-white">
+            Bridging cloud services and physical devices.
+          </h2>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <!-- Narrative Bio Card -->
+          <div data-reveal data-reveal-delay="80" class="lg:col-span-7 spotlight-card rounded-2xl bg-surface/80 border border-slate-800/90 p-6 sm:p-7 space-y-4">
+            <p class="text-slate-300 leading-relaxed text-base sm:text-lg">
+              I'm <strong class="text-white font-semibold">Navida Nihara</strong>, a 2nd Year <strong class="text-white font-semibold">BSc (Hons) in IT</strong> undergraduate at <strong class="text-sky-300 font-semibold">SLIIT</strong> who enjoys owning the full engineering lifecycle—from wiring sensors and servos on hardware prototypes to structuring relational databases and building full-stack web applications.
+            </p>
+            <p class="text-slate-400 leading-relaxed text-sm sm:text-base">
+              On the backend, I work with <strong class="text-slate-200 font-medium">Java</strong> and
+              <strong class="text-slate-200 font-medium">Spring Boot</strong> to build maintainable RESTful CRUD services, backed by
+              <strong class="text-slate-200 font-medium">PostgreSQL</strong> for reliable data persistence and querying. On the hardware side, I prototype autonomous systems with
+              <strong class="text-slate-200 font-medium">Arduino</strong>—including an air defense &amp; object tracking prototype ranked in the <strong class="text-emerald-300 font-medium">Top 15</strong> of my module—while pairing my projects with clean, responsive
+              <strong class="text-slate-200 font-medium">HTML/CSS</strong> and JavaScript interfaces.
+            </p>
+
+            <div class="pt-3 grid grid-cols-2 sm:grid-cols-3 gap-4 border-t border-slate-800/80">
+              <div>
+                <p class="font-mono text-xs text-slate-500 uppercase">University</p>
+                <p class="mt-1 text-sm font-semibold text-slate-200">SLIIT (Year 2)</p>
+              </div>
+              <div>
+                <p class="font-mono text-xs text-slate-500 uppercase">Degree</p>
+                <p class="mt-1 text-sm font-semibold text-slate-200">BSc (Hons) in IT</p>
+              </div>
+              <div class="col-span-2 sm:col-span-1">
+                <p class="font-mono text-xs text-slate-500 uppercase">Core Focus</p>
+                <p class="mt-1 text-sm font-semibold text-slate-200">Backend &amp; Embedded</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pillars Bento Grid -->
+          <div class="lg:col-span-5 grid sm:grid-cols-2 lg:grid-cols-1 gap-4">
+            <div data-reveal data-reveal-delay="120" class="spotlight-card rounded-2xl bg-surface/80 border border-slate-800/90 p-5 flex items-start gap-4">
+              <div class="shrink-0 w-10 h-10 rounded-xl bg-sky-400/10 border border-sky-400/25 flex items-center justify-center text-sky-400">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-white">Reliable API Architecture</h3>
+                <p class="mt-1 text-sm text-slate-400 leading-relaxed">
+                  Layered Spring Boot services with clean DTO validation, exception handling, and predictable REST contracts.
+                </p>
+              </div>
+            </div>
+
+            <div data-reveal data-reveal-delay="170" class="spotlight-card rounded-2xl bg-surface/80 border border-slate-800/90 p-5 flex items-start gap-4">
+              <div class="shrink-0 w-10 h-10 rounded-xl bg-indigo-400/10 border border-indigo-400/25 flex items-center justify-center text-indigo-400">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-white">Data Integrity First</h3>
+                <p class="mt-1 text-sm text-slate-400 leading-relaxed">
+                  Indexed PostgreSQL schemas, relational modeling, and query tuning built to scale gracefully.
+                </p>
+              </div>
+            </div>
+
+            <div data-reveal data-reveal-delay="220" class="spotlight-card sm:col-span-2 lg:col-span-1 rounded-2xl bg-surface/80 border border-slate-800/90 p-5 flex items-start gap-4">
+              <div class="shrink-0 w-10 h-10 rounded-xl bg-emerald-400/10 border border-emerald-400/25 flex items-center justify-center text-emerald-400">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-white">Hardware &amp; Autonomous Systems</h3>
+                <p class="mt-1 text-sm text-slate-400 leading-relaxed">
+                  Arduino radar scanning, servo actuation, and real-time object tracking prototypes.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: SKILLS -->
+    <section id="skills" data-page="skills" class="page-view hidden w-full py-8 sm:py-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div data-reveal class="max-w-xl">
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-sky-400">02 / Technical Stack</span>
+            <h2 class="mt-1.5 text-3xl sm:text-4xl font-bold tracking-tight text-white">
+              Core Skills &amp; Technologies
+            </h2>
+          </div>
+
+          <!-- Skill Filter Tabs -->
+          <div data-reveal data-reveal-delay="80" class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-xl bg-surface/90 border border-slate-800" role="group" aria-label="Filter skills by category">
+            <button type="button" data-skill-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all">All</button>
+            <button type="button" data-skill-filter="backend" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all">Backend &amp; Data</button>
+            <button type="button" data-skill-filter="hardware" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all">Embedded</button>
+            <button type="button" data-skill-filter="frontend" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all">Frontend</button>
+          </div>
+        </div>
+
+        <div id="skills-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Java -->
+          <article data-reveal data-skill-card data-category="backend" class="spotlight-card rounded-2xl bg-surface/85 border border-slate-800/90 p-5 flex flex-col justify-between transition-all duration-300 hover:border-amber-400/40">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/25 flex items-center justify-center text-amber-300">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                  </svg>
+                </div>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-amber-400/10 text-amber-300 border border-amber-400/20">Backend Core</span>
+              </div>
+              <h3 class="text-lg font-bold text-white">Java</h3>
+              <p class="mt-1.5 text-sm text-slate-400 leading-relaxed">
+                Object-oriented design, modern Java features, collections, and clean layered service logic.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap gap-1.5">
+              <span class="skill-pill">OOP &amp; Patterns</span>
+              <span class="skill-pill">Maven</span>
+              <span class="skill-pill">JUnit</span>
+            </div>
+          </article>
+
+          <!-- Spring Boot -->
+          <article data-reveal data-reveal-delay="60" data-skill-card data-category="backend" class="spotlight-card rounded-2xl bg-surface/85 border border-slate-800/90 p-5 flex flex-col justify-between transition-all duration-300 hover:border-emerald-400/40">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-10 h-10 rounded-xl bg-emerald-400/10 border border-emerald-400/25 flex items-center justify-center text-emerald-300">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-emerald-400/10 text-emerald-300 border border-emerald-400/20">Framework</span>
+              </div>
+              <h3 class="text-lg font-bold text-white">Spring Boot</h3>
+              <p class="mt-1.5 text-sm text-slate-400 leading-relaxed">
+                RESTful CRUD APIs, Spring Data JPA/Hibernate, DTO validation, and structured error handling.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap gap-1.5">
+              <span class="skill-pill">REST APIs</span>
+              <span class="skill-pill">Spring Data JPA</span>
+              <span class="skill-pill">Validation</span>
+            </div>
+          </article>
+
+          <!-- PostgreSQL -->
+          <article data-reveal data-reveal-delay="120" data-skill-card data-category="backend" class="spotlight-card rounded-2xl bg-surface/85 border border-slate-800/90 p-5 flex flex-col justify-between transition-all duration-300 hover:border-sky-400/40">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-10 h-10 rounded-xl bg-sky-400/10 border border-sky-400/25 flex items-center justify-center text-sky-300">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+                  </svg>
+                </div>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-sky-400/10 text-sky-300 border border-sky-400/20">Database</span>
+              </div>
+              <h3 class="text-lg font-bold text-white">PostgreSQL</h3>
+              <p class="mt-1.5 text-sm text-slate-400 leading-relaxed">
+                Normalized relational schema design, indexing, SQL joins &amp; filtering, and ACID transactions.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap gap-1.5">
+              <span class="skill-pill">Schema Design</span>
+              <span class="skill-pill">SQL &amp; Indexing</span>
+              <span class="skill-pill">ACID</span>
+            </div>
+          </article>
+
+          <!-- Arduino -->
+          <article data-reveal data-reveal-delay="80" data-skill-card data-category="hardware" class="spotlight-card rounded-2xl bg-surface/85 border border-slate-800/90 p-5 flex flex-col justify-between transition-all duration-300 hover:border-teal-400/40">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-10 h-10 rounded-xl bg-teal-400/10 border border-teal-400/25 flex items-center justify-center text-teal-300">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                  </svg>
+                </div>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-teal-400/10 text-teal-300 border border-teal-400/20">Embedded / IoT</span>
+              </div>
+              <h3 class="text-lg font-bold text-white">Arduino</h3>
+              <p class="mt-1.5 text-sm text-slate-400 leading-relaxed">
+                Embedded C/C++ firmware, ultrasonic sensors, servo gimbal control, and autonomous object tracking.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap gap-1.5">
+              <span class="skill-pill">C / C++</span>
+              <span class="skill-pill">Ultrasonic / Servo</span>
+              <span class="skill-pill">Serial I/O</span>
+            </div>
+          </article>
+
+          <!-- HTML/CSS -->
+          <article data-reveal data-reveal-delay="140" data-skill-card data-category="frontend" class="spotlight-card rounded-2xl bg-surface/85 border border-slate-800/90 p-5 flex flex-col justify-between transition-all duration-300 hover:border-indigo-400/40">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-10 h-10 rounded-xl bg-indigo-400/10 border border-indigo-400/25 flex items-center justify-center text-indigo-300">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
+                  </svg>
+                </div>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-indigo-400/10 text-indigo-300 border border-indigo-400/20">Frontend UI</span>
+              </div>
+              <h3 class="text-lg font-bold text-white">HTML / CSS</h3>
+              <p class="mt-1.5 text-sm text-slate-400 leading-relaxed">
+                Semantic markup, responsive Grid &amp; Flexbox layouts, Tailwind CSS, and fluid UI animations.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap gap-1.5">
+              <span class="skill-pill">Semantic HTML5</span>
+              <span class="skill-pill">Flexbox &amp; Grid</span>
+              <span class="skill-pill">Tailwind CSS</span>
+            </div>
+          </article>
+
+          <!-- JavaScript & Workflow -->
+          <article data-reveal data-reveal-delay="200" data-skill-card data-category="frontend backend" class="spotlight-card rounded-2xl bg-surface/85 border border-slate-800/90 p-5 flex flex-col justify-between transition-all duration-300 hover:border-purple-400/40">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-10 h-10 rounded-xl bg-purple-400/10 border border-purple-400/25 flex items-center justify-center text-purple-300">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-purple-400/10 text-purple-300 border border-purple-400/20">Workflow &amp; JS</span>
+              </div>
+              <h3 class="text-lg font-bold text-white">JavaScript &amp; Tooling</h3>
+              <p class="mt-1.5 text-sm text-slate-400 leading-relaxed">
+                ES6+ DOM interactivity, Fetch API integration, Git/GitHub version control, and REST testing.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap gap-1.5">
+              <span class="skill-pill">ES6+ JS</span>
+              <span class="skill-pill">Git &amp; GitHub</span>
+              <span class="skill-pill">Postman</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: PROJECTS -->
+    <section id="projects" data-page="projects" class="page-view hidden w-full py-8 sm:py-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
+          <div data-reveal class="max-w-xl">
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-sky-400">03 / Selected Work</span>
+            <h2 class="mt-1.5 text-3xl sm:text-4xl font-bold tracking-tight text-white">
+              Featured Projects
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-slate-400">
+              Full-stack web engineering and embedded Arduino hardware prototypes.
+            </p>
+          </div>
+
+          <!-- Project Filter Tabs -->
+          <div data-reveal data-reveal-delay="80" class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-xl bg-surface/90 border border-slate-800" role="group" aria-label="Filter projects by domain">
+            <button type="button" data-project-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all">All</button>
+            <button type="button" data-project-filter="backend" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all">Java / Spring</button>
+            <button type="button" data-project-filter="iot" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all">Arduino / IoT</button>
+            <button type="button" data-project-filter="web" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all">Web UI</button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="grid md:grid-cols-2 gap-6">
+          <!-- Project 1: Real Estate Property Listings Portal -->
+          <article
+            data-reveal
+            data-project-card
+            data-project-id="realestate"
+            data-category="backend web"
+            class="spotlight-card group rounded-2xl bg-surface/85 border border-slate-800/90 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/40"
+          >
+            <div class="p-6 sm:p-7 space-y-5">
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-mono text-xs px-3 py-1 rounded-full bg-sky-400/10 text-sky-300 border border-sky-400/20">
+                  Full-Stack CRUD App
+                </span>
+                <div class="flex items-center gap-2 text-slate-400">
+                  <a
+                    href="https://github.com/navidanihara-sketch"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="p-2 rounded-lg hover:bg-elevated hover:text-white transition-colors"
+                    aria-label="View Real Estate Property Listings Portal on GitHub"
+                    title="GitHub Repository"
+                  >
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-sky-300 transition-colors">
+                  Real Estate Property Listings Portal
+                </h3>
+                <p class="mt-2.5 text-sm sm:text-base text-slate-400 leading-relaxed">
+                  Full-stack CRUD web application built with Java Spring Boot and PostgreSQL for creating, browsing, filtering, and managing property listings through a clean REST API and responsive web interface.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <span class="tech-tag">Java</span>
+                <span class="tech-tag">Spring Boot</span>
+                <span class="tech-tag">PostgreSQL</span>
+                <span class="tech-tag">HTML/CSS</span>
+                <span class="tech-tag">REST CRUD</span>
+              </div>
+            </div>
+
+            <div class="px-6 sm:px-7 py-4 bg-elevated/60 border-t border-slate-800/80 flex items-center justify-between">
+              <span class="font-mono text-xs text-slate-500">Spring Boot &rarr; PostgreSQL &rarr; Web UI</span>
+              <button
+                type="button"
+                data-open-modal="realestate"
+                class="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-400 hover:text-sky-300 transition-colors"
+              >
+                <span>Architecture</span>
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 2: Arduino Air Defense & Autonomous Object Tracking System -->
+          <article
+            data-reveal
+            data-reveal-delay="120"
+            data-project-card
+            data-project-id="airdefense"
+            data-category="iot"
+            class="spotlight-card group rounded-2xl bg-surface/85 border border-slate-800/90 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-emerald-400/40"
+          >
+            <div class="p-6 sm:p-7 space-y-5">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono text-xs px-3 py-1 rounded-full bg-teal-400/10 text-teal-300 border border-teal-400/20">
+                    Embedded Hardware
+                  </span>
+                  <span class="font-mono text-xs px-3 py-1 rounded-full bg-emerald-400/10 text-emerald-300 border border-emerald-400/25">
+                    Top 15 in Module
+                  </span>
+                </div>
+                <div class="flex items-center gap-2 text-slate-400">
+                  <a
+                    href="https://github.com/navidanihara-sketch"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="p-2 rounded-lg hover:bg-elevated hover:text-white transition-colors"
+                    aria-label="View Arduino Air Defense System on GitHub"
+                    title="GitHub Repository"
+                  >
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-emerald-300 transition-colors">
+                  Arduino Air Defense &amp; Autonomous Object Tracking System
+                </h3>
+                <p class="mt-2.5 text-sm sm:text-base text-slate-400 leading-relaxed">
+                  Embedded hardware prototype ranked Top 15 in the SLIIT module. Combines continuous ultrasonic radar sweeps with servo actuation to detect, lock onto, and autonomously track moving objects in real time.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <span class="tech-tag">Arduino</span>
+                <span class="tech-tag">Embedded C++</span>
+                <span class="tech-tag">Ultrasonic Radar</span>
+                <span class="tech-tag">Servo Control</span>
+              </div>
+            </div>
+
+            <div class="px-6 sm:px-7 py-4 bg-elevated/60 border-t border-slate-800/80 flex items-center justify-between">
+              <span class="font-mono text-xs text-slate-500">Radar Sweep &amp; Target Lock</span>
+              <button
+                type="button"
+                data-open-modal="airdefense"
+                class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
+              >
+                <span>Architecture</span>
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: CONTACT -->
+    <section id="contact" data-page="contact" class="page-view hidden w-full py-8 sm:py-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div data-reveal class="max-w-2xl mb-8">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-sky-400">04 / Get in Touch</span>
+          <h2 class="mt-1.5 text-3xl sm:text-4xl font-bold tracking-tight text-white">
+            Let's build something reliable.
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-400">
+            Open to internships, backend/full-stack collaborations, and embedded hardware projects.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <!-- Direct Channels -->
+          <div data-reveal data-reveal-delay="80" class="lg:col-span-5 space-y-4">
+            <div class="spotlight-card rounded-2xl bg-surface/85 border border-slate-800/90 p-6 space-y-5">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p class="font-mono text-xs uppercase text-slate-500">Email</p>
+                  <p id="contact-email-text" class="mt-1 text-base font-semibold text-white">navida.nihara@example.com</p>
+                </div>
+                <button
+                  id="copy-email-btn"
+                  type="button"
+                  class="px-3 py-1.5 rounded-lg bg-elevated border border-slate-700 text-xs font-medium text-slate-300 hover:text-white hover:border-sky-400/50 transition-all"
+                >
+                  Copy
+                </button>
+              </div>
+
+              <div class="pt-4 border-t border-slate-800/80 grid grid-cols-2 gap-3">
+                <a
+                  href="https://github.com/navidanihara-sketch"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-glow-card p-3.5 rounded-xl bg-elevated/70 border border-slate-800 flex items-center gap-3 group"
+                >
+                  <span class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-300 group-hover:text-sky-300 group-hover:border-sky-400/40 transition-colors shrink-0">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-mono text-[11px] text-slate-500 truncate">@navidanihara-sketch</p>
+                    <p class="text-sm font-semibold text-slate-200 group-hover:text-sky-300 transition-colors">GitHub &rarr;</p>
+                  </div>
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/navida-nihara-kodithuwakku-3a77a5230?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-glow-card p-3.5 rounded-xl bg-elevated/70 border border-slate-800 flex items-center gap-3 group"
+                >
+                  <span class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-300 group-hover:text-sky-300 group-hover:border-sky-400/40 transition-colors shrink-0">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-mono text-[11px] text-slate-500">Professional</p>
+                    <p class="text-sm font-semibold text-slate-200 group-hover:text-sky-300 transition-colors">LinkedIn &rarr;</p>
+                  </div>
+                </a>
+
+                <a
+                  href="https://www.instagram.com/navida_nihara?cnvx=cm8yMHBnNmlkOXp0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-glow-card p-3.5 rounded-xl bg-elevated/70 border border-slate-800 flex items-center gap-3 group"
+                >
+                  <span class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-300 group-hover:text-sky-300 group-hover:border-sky-400/40 transition-colors shrink-0">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-mono text-[11px] text-slate-500 truncate">@navida_nihara</p>
+                    <p class="text-sm font-semibold text-slate-200 group-hover:text-sky-300 transition-colors">Instagram &rarr;</p>
+                  </div>
+                </a>
+
+                <a
+                  href="https://www.facebook.com/share/1MoUQHpqGo/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-glow-card p-3.5 rounded-xl bg-elevated/70 border border-slate-800 flex items-center gap-3 group"
+                >
+                  <span class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-300 group-hover:text-sky-300 group-hover:border-sky-400/40 transition-colors shrink-0">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.7V4.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.5v3h2.6v8h3.4z" />
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-mono text-[11px] text-slate-500">Social</p>
+                    <p class="text-sm font-semibold text-slate-200 group-hover:text-sky-300 transition-colors">Facebook &rarr;</p>
+                  </div>
+                </a>
+              </div>
+
+              <div class="pt-4 border-t border-slate-800/80 flex items-center gap-3 text-sm text-slate-400">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0" aria-hidden="true"></span>
+                <span>SLIIT &bull; BSc (Hons) in IT Undergraduate</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div data-reveal data-reveal-delay="140" class="lg:col-span-7">
+            <form
+              id="contact-form"
+              novalidate
+              class="rounded-2xl bg-surface/85 border border-slate-800/90 p-5 sm:p-6 space-y-4"
+            >
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="name" class="block text-sm font-medium text-slate-300 mb-1.5">Name</label>
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Jane Doe"
+                    class="w-full px-4 py-2.5 rounded-xl bg-obsidian/80 border border-slate-800 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400/40 transition-all"
+                  />
+                </div>
+                <div>
+                  <label for="email" class="block text-sm font-medium text-slate-300 mb-1.5">Email</label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="jane@company.com"
+                    class="w-full px-4 py-2.5 rounded-xl bg-obsidian/80 border border-slate-800 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400/40 transition-all"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="subject" class="block text-sm font-medium text-slate-300 mb-1.5">Subject</label>
+                <input
+                  id="subject"
+                  name="subject"
+                  type="text"
+                  required
+                  placeholder="Project Collaboration / Internship Opportunity"
+                  class="w-full px-4 py-2.5 rounded-xl bg-obsidian/80 border border-slate-800 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400/40 transition-all"
+                />
+              </div>
+
+              <div>
+                <label for="message" class="block text-sm font-medium text-slate-300 mb-1.5">Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="3"
+                  required
+                  placeholder="Tell me about your team, project, or timeline..."
+                  class="w-full px-4 py-2.5 rounded-xl bg-obsidian/80 border border-slate-800 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400/40 transition-all resize-y"
+                ></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                <p id="form-feedback" class="text-sm min-h-[1.25rem]" role="status" aria-live="polite"></p>
+                <button
+                  id="submit-btn"
+                  type="submit"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold text-sm sm:text-base shadow-[0_8px_24px_rgba(56,189,248,0.2)] hover:shadow-[0_12px_28px_rgba(56,189,248,0.32)] hover:-translate-y-0.5 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  <span>Send Message</span>
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                  </svg>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Compact Footer -->
+  <footer class="border-t border-slate-800/70 py-4 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-500">
+      <p>&copy; <span id="current-year"></span> Navida Nihara. Crafted with HTML, Tailwind CSS &amp; JavaScript.</p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <div class="flex items-center gap-4">
+          <a href="#home" data-route-link="home" class="hover:text-slate-300 transition-colors">Home</a>
+          <a href="#about" data-route-link="about" class="hover:text-slate-300 transition-colors">About</a>
+          <a href="#skills" data-route-link="skills" class="hover:text-slate-300 transition-colors">Skills</a>
+          <a href="#projects" data-route-link="projects" class="hover:text-slate-300 transition-colors">Projects</a>
+          <a href="#contact" data-route-link="contact" class="hover:text-slate-300 transition-colors">Contact</a>
+        </div>
+
+        <span class="hidden sm:inline text-slate-800">|</span>
+
+        <div class="flex items-center gap-2" aria-label="Footer Social Media Links">
+          <a
+            href="https://github.com/navidanihara-sketch"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-glow-btn w-8 h-8 rounded-lg flex items-center justify-center"
+            aria-label="GitHub Profile"
+            title="GitHub"
+          >
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+            </svg>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/navida-nihara-kodithuwakku-3a77a5230?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-glow-btn w-8 h-8 rounded-lg flex items-center justify-center"
+            aria-label="LinkedIn Profile"
+            title="LinkedIn"
+          >
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+            </svg>
+          </a>
+          <a
+            href="https://www.instagram.com/navida_nihara?cnvx=cm8yMHBnNmlkOXp0"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-glow-btn w-8 h-8 rounded-lg flex items-center justify-center"
+            aria-label="Instagram Profile"
+            title="Instagram"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <a
+            href="https://www.facebook.com/share/1MoUQHpqGo/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-glow-btn w-8 h-8 rounded-lg flex items-center justify-center"
+            aria-label="Facebook Profile"
+            title="Facebook"
+          >
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.7V4.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.5v3h2.6v8h3.4z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Architecture Modal -->
+  <div
+    id="project-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div
+      id="project-modal-panel"
+      class="w-full max-w-xl rounded-2xl bg-surface border border-slate-700/80 shadow-2xl overflow-hidden transform transition-all duration-200 scale-95 opacity-0"
+    >
+      <div class="px-6 py-5 bg-elevated/80 border-b border-slate-800 flex items-start justify-between gap-4">
+        <div>
+          <span id="modal-category" class="font-mono text-xs text-sky-400 uppercase tracking-wider"></span>
+          <h3 id="modal-title" class="mt-1 text-xl font-bold text-white"></h3>
+        </div>
+        <button
+          id="modal-close-btn"
+          type="button"
+          class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+          aria-label="Close project details"
+        >
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <p id="modal-summary" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-slate-500 mb-2.5">Key Technical Highlights</h4>
+          <ul id="modal-highlights" class="space-y-2 text-sm text-slate-300"></ul>
+        </div>
+
+        <div class="pt-2">
+          <h4 class="font-mono text-xs uppercase tracking-wider text-slate-500 mb-2.5">Stack Used</h4>
+          <div id="modal-stack" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-elevated/50 border-t border-slate-800 flex justify-end">
+        <button
+          id="modal-done-btn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-sky-400/15 text-sky-300 border border-sky-400/30 hover:bg-sky-400/25 text-sm font-semibold transition-colors"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 px-4 py-3 rounded-xl bg-elevated border border-emerald-400/40 text-emerald-300 text-sm font-medium shadow-xl flex items-center gap-2"
+  >
+    <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-message">Copied to clipboard</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
